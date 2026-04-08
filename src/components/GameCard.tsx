@@ -2,6 +2,7 @@ import { Card, CardBody, CardHeader, Heading, HStack, Image, Text } from '@chakr
  
 import PlatformIcons from './PlatformIcons';
 import GameRating from './GameRating';
+import { getMediaCrop } from '../services/useMediaCrop';
 
 interface Game {
     id: number;
@@ -14,7 +15,7 @@ const GameCard = (game: Game) => {
   return (
     <Card borderRadius={10} overflow={'hidden'}>
         
-        <Image src={game.background_image} alt={game.name}   />
+        <Image src={getMediaCrop(game.background_image)} alt={game.name}   />
         <CardBody>
             <Heading fontSize={{ base: "12px", md: "14px", lg: "16px", xl: "18px" }} size="md">{game.name}</Heading>
             <HStack justifyContent={'space-between'} marginTop={2}>
