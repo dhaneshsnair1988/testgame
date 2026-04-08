@@ -22,6 +22,7 @@ interface Game {
     background_image: string
     released: string
     rating: number
+    metacritic: number
     platforms: Platform[]
 }
 export const Games = () => {

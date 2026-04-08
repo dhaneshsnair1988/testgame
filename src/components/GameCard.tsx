@@ -1,11 +1,13 @@
-import { Card, CardBody, CardHeader, Heading, Image, Text } from '@chakra-ui/react'
+import { Card, CardBody, CardHeader, Heading, HStack, Image, Text } from '@chakra-ui/react'
  
 import PlatformIcons from './PlatformIcons';
+import GameRating from './GameRating';
 
 interface Game {
     id: number;
     name: string;
     background_image: string;
+    metacritic: number;
     platforms: { platform: { id: string; name: string; image_background: string; slug: string } }[];
 }
 const GameCard = (game: Game) => {
@@ -15,7 +17,10 @@ const GameCard = (game: Game) => {
         <Image src={game.background_image} alt={game.name}   />
         <CardBody>
             <Heading fontSize={{ base: "12px", md: "14px", lg: "16px", xl: "18px" }} size="md">{game.name}</Heading>
+            <HStack justifyContent={'space-between'} marginTop={2}>
             <PlatformIcons platforms={game.platforms} />
+             <GameRating rating={game.metacritic} />
+            </HStack>
         </CardBody>
     </Card>
   )
