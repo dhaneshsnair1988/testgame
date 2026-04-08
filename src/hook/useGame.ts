@@ -7,13 +7,22 @@ interface GameArray {
     results: Game[]
 }
 
+export interface Platform {
+    platform: {
+        id:string
+        name: string
+        image_background: string
+        slug: string
+    }
+}
+
 interface Game {
     id: number
     name: string
     background_image: string
     released: string
     rating: number
-    platforms: { platform: { name: string } }[]
+    platforms: Platform[]
 }
 export const Games = () => {
 
