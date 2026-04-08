@@ -13,7 +13,7 @@ interface Game {
 }
 const GameCard = (game: Game) => {
   return (
-    <Card borderRadius={10} overflow={'hidden'}>
+    <Card borderRadius={10} overflow={'hidden'}  >
         
         <Image src={getMediaCrop(game.background_image)} alt={game.name}   />
         <CardBody>
