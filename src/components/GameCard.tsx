@@ -3,6 +3,8 @@ import { Card, CardBody, CardHeader, Heading, HStack, Image, Text } from '@chakr
 import PlatformIcons from './PlatformIcons';
 import GameRating from './GameRating';
 import { getMediaCrop } from '../services/useMediaCrop';
+import GameCardContainer from './GameCardContainer';
+ 
 
 interface Game {
     id: number;
@@ -13,7 +15,7 @@ interface Game {
 }
 const GameCard = (game: Game) => {
   return (
-    <Card borderRadius={10} overflow={'hidden'}  >
+    <GameCardContainer>
         
         <Image src={getMediaCrop(game.background_image)} alt={game.name}   />
         <CardBody>
@@ -23,7 +25,7 @@ const GameCard = (game: Game) => {
              <GameRating rating={game.metacritic} />
             </HStack>
         </CardBody>
-    </Card>
+    </GameCardContainer>
   )
 }
 

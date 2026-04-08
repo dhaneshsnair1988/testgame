@@ -1,12 +1,13 @@
 import React from 'react'
 import { Card, CardBody, HStack, Skeleton, SkeletonText } from '@chakra-ui/react';
+import GameCardContainer from './GameCardContainer';
 
 const LoadingSpinner = ({ isLoading }: { isLoading: boolean }) => {
    
   if (isLoading) {
   return (
-    <Card borderRadius={10} overflow={'hidden'}>
-      <Skeleton height="150px" width="300px" />
+    <GameCardContainer>
+      <Skeleton height="200px" width="100%" />
       <CardBody>
         <SkeletonText noOfLines={1} spacing={2} skeletonHeight="6" mb={4} />
         <HStack justifyContent={'space-between'} marginTop={2}>
@@ -14,7 +15,7 @@ const LoadingSpinner = ({ isLoading }: { isLoading: boolean }) => {
           <Skeleton height="20px" width="50px" borderRadius="4px" />
         </HStack>
       </CardBody>
-    </Card>
+    </GameCardContainer>
   );
 }
 return null;
