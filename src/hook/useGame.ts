@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import useApiConfig from '../services/ApiConfig'
+import ApiConfig from '../services/ApiConfig'
 interface GameArray {
     count: number
     next: string
@@ -24,7 +24,7 @@ export const Games = () => {
     useEffect(() => {
         const fetchGames = async () => {
             try {
-                const response = await useApiConfig.get<GameArray>('/games')
+                const response = await ApiConfig.get<GameArray>('/games')
                 console.log('Response:', response.data)
                 setGames(response.data.results)
                 setError(null)

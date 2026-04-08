@@ -19,7 +19,7 @@ function App() {
         <GridItem area={'aside'} bg={'green'} hideBelow={'lg'}>aside</GridItem>
         </Show>
 
-        <GridItem area={'main'} bg={'blue'}><GameGrid /></GridItem>
+        <GridItem area={'main'} ><GameGrid /></GridItem>
          </Grid>
        </>
      

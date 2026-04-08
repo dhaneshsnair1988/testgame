@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Grid, GridItem, Image } from '@chakra-ui/react'
+import { Grid, GridItem, Image, SimpleGrid } from '@chakra-ui/react'
 import { Games } from '../hook/useGame'
+import GameCard from './GameCard'
 
 const GameGrid = () => {
     const { games, error } = Games()
@@ -8,14 +9,14 @@ const GameGrid = () => {
   return (
     <>
         {error && <p>Error fetching games: {error.message}</p>}
-       {!error && <Grid  templateColumns="repeat(auto-fill, minmax(260px, 1fr))" gap={6}>
-            {games.map((game) => (
-                <GridItem key={game.id}>
-                    <p>{game.name}</p>
-                     <Image src={game.background_image} alt={game.name} boxSize="200px" objectFit="cover" />
-                </GridItem>
-            ))}
-        </Grid>}
+       {!error &&  
+            <SimpleGrid columns={{ base: 1, sm: 2, md: 2, lg: 3 ,xl:5}} spacing={10}  padding={10}>
+                {games.map((game) => (
+                    <GameCard key={game.id} {...game}  />
+                ))}
+            </SimpleGrid>
+        }
+          
     </>
   )
 }
