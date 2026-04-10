@@ -4,8 +4,9 @@ import useData from "../hook/useData";
 import { getMediaCrop } from "../services/useMediaCrop"; 
 interface GameGanersProps {
     onSelectGeners: (geners: Geners) => void;
+    pickedGeners?: Geners | null;
 }
-const GameGaners = ({ onSelectGeners }: GameGanersProps) => {
+const GameGaners = ({ onSelectGeners, pickedGeners }: GameGanersProps) => {
 const { data , error, isLoading } = useData<Geners>('/genres');
 
   return (
@@ -17,10 +18,8 @@ const { data , error, isLoading } = useData<Geners>('/genres');
             <ListItem key={dat.id} paddingBottom={'10px'} >
                 <HStack  >
              <Image  borderEndRadius={10} src={ getMediaCrop(dat.image_background)} alt={dat.name} boxSize={'50px'} borderRadius={'5px'} />
-             < Button size={'xs'} variant={'link'} onClick={() => {
-                console.log('📌 Selected genre:', dat)
-                onSelectGeners(dat)
-             }}> {dat.name} </Button>
+             < Button color={dat.id===pickedGeners?.id ? 'red':'white'} size={'xs'} variant={'link'} onClick={() => {  onSelectGeners(dat)
+             }} > {dat.name} </Button>
              </HStack>
             </ListItem>
         ))}

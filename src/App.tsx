@@ -26,7 +26,7 @@ function App() {
         </GridItem>
         <Show above={'lg'} >
         <GridItem padding={5}  area={'aside'} hideBelow={'lg'}>
-          <GameGaners onSelectGeners={(geners) => setSelectedGeners(geners)} /></GridItem>
+          <GameGaners onSelectGeners={(geners) => setSelectedGeners(geners)} pickedGeners={selectedGeners} /></GridItem>
         </Show>
 
         <GridItem area={'main'} ><GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} /></GridItem>
