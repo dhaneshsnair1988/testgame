@@ -13,7 +13,7 @@ const GameGrid = () => {
     <>
         {error && <p>Error fetching games: {error.message}</p>}
        {!error && 
-            <SimpleGrid columns={{ base: 1, sm: 2, md: 2, lg: 3 ,xl:5}} spacing={10}  padding={10}>
+            <SimpleGrid columns={{ base: 1, sm: 2, md: 2, lg: 3 ,xl:5}} spacing={5}  padding={10}>
               {isLoading && skeletons.map((skeleton) =>
                  <LoadingSpinner key={skeleton} isLoading={isLoading} />)}   
                 {data.map((game) => (
