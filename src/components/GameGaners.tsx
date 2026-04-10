@@ -1,20 +1,26 @@
- import { HStack, Image, List,ListItem,Text } from "@chakra-ui/react";
+ import { Button, HStack, Image, Link, List,ListItem,Spinner,Text } from "@chakra-ui/react";
 import useData from "../hook/useData";  
  import { Geners } from "../hook/useGeners";   
 import { getMediaCrop } from "../services/useMediaCrop"; 
-const GameGaners = () => {
+interface GameGanersProps {
+    onSelectGeners: (geners: Geners) => void;
+}
+const GameGaners = ({ onSelectGeners }: GameGanersProps) => {
 const { data , error, isLoading } = useData<Geners>('/genres');
 
   return (
     <>
     <List styleType={'none'} padding={5}  >
-        {isLoading && <p>Loading...</p>}
-        {error && <p>Error: {error.message}</p>}
+        {isLoading && <Spinner size={'lg'} margin={'auto'} /> }
+        if (error) retun null;
         {data.map((dat) => (
             <ListItem key={dat.id} paddingBottom={'10px'} >
                 <HStack  >
-             <Image src={ getMediaCrop(dat.image_background)} alt={dat.name} boxSize={'50px'} borderRadius={'5px'} />
-             <Text fontSize={'10pl'}>{dat.name}</Text>
+             <Image  borderEndRadius={10} src={ getMediaCrop(dat.image_background)} alt={dat.name} boxSize={'50px'} borderRadius={'5px'} />
+             < Button size={'xs'} variant={'link'} onClick={() => {
+                console.log('📌 Selected genre:', dat)
+                onSelectGeners(dat)
+             }}> {dat.name} </Button>
              </HStack>
             </ListItem>
         ))}

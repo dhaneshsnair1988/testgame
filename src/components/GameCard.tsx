@@ -19,7 +19,7 @@ const GameCard = (game: Game) => {
         
         <Image src={getMediaCrop(game.background_image)} alt={game.name}   />
         <CardBody>
-            <Heading fontSize={{ base: "12px", md: "14px", lg: "16px", xl: "18px" }} size="md">{game.name}</Heading>
+            <Heading fontSize={{ base: "10px", md: "12px", lg: "14px", xl: "16px" }} size="md">{game.name}</Heading>
             <HStack justifyContent={'space-between'} marginTop={2}>
             <PlatformIcons platforms={game.platforms} />
              <GameRating rating={game.metacritic} />

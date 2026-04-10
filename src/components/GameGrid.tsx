@@ -4,9 +4,14 @@ import { Game  } from '../hook/useGame'
 import GameCard from './GameCard'
 import LoadingSpinner from './LoadingSpinner'
 import useData from '../hook/useData'
-
-const GameGrid = () => {
-    const { data, error, isLoading } = useData<Game>('/games');
+import { Geners } from '../hook/useGeners'
+interface GameGridProps {
+    selectedGeners: Geners | null;
+}
+const GameGrid = ({ selectedGeners }: GameGridProps) => {
+    console.log('🎮 GameGrid selectedGeners:', selectedGeners)
+    
+    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, } });
        
     const skeletons =[1,2,3,4,5,6,7,8,9,10];
   return (

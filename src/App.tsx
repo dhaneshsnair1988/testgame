@@ -3,7 +3,11 @@
 import NavBar from './components/NavBar' 
 import GameGrid from './components/GameGrid'
 import GameGaners from './components/GameGaners'
+import { useState } from 'react';
+import { Geners } from './hook/useGeners';
+
 function App() {
+   const [selectedGeners, setSelectedGeners] = useState<Geners | null>(null);
    
 
   return (
@@ -21,10 +25,11 @@ function App() {
         
         </GridItem>
         <Show above={'lg'} >
-        <GridItem padding={5}  area={'aside'} hideBelow={'lg'}><GameGaners /></GridItem>
+        <GridItem padding={5}  area={'aside'} hideBelow={'lg'}>
+          <GameGaners onSelectGeners={(geners) => setSelectedGeners(geners)} /></GridItem>
         </Show>
 
-        <GridItem area={'main'} ><GameGrid /></GridItem>
+        <GridItem area={'main'} ><GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} /></GridItem>
          </Grid>
        </>
      

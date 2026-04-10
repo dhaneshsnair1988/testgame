@@ -6,6 +6,6 @@ export interface Geners {
     image_background: string
      
 }
-const useGeners = () => { useData<Geners>('/genres') }
-export default useGeners;
+// const useGeners = () => { useData<Geners>('/genres') }
+// export default useGeners;
  
