@@ -7,12 +7,12 @@ interface GameArray {
 }
 
 export interface Platform {
-    platform: {
+ 
         id:string
         name: string
         image_background: string
         slug: string
-    }
+     
 }
 
 export interface Game {

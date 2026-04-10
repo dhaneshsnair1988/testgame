@@ -5,10 +5,12 @@ import GameGrid from './components/GameGrid'
 import GameGaners from './components/GameGaners'
 import { useState } from 'react';
 import { Geners } from './hook/useGeners';
+import PlatformList from './components/PlatformList';
+import { Platform } from './hook/useGame';
 
 function App() {
    const [selectedGeners, setSelectedGeners] = useState<Geners | null>(null);
-   
+   const [seletctedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
 
   return (
        <>
@@ -21,7 +23,9 @@ function App() {
         lg:'200px 1fr'
        }}>
         <GridItem area={'nav'}    >
-          <NavBar />
+          <NavBar /><PlatformList onSelectPlatform={(platform) => setSelectedPlatform(platform)}
+          seletctedPlatform={seletctedPlatform}
+          />
         
         </GridItem>
         <Show above={'lg'} >
@@ -29,7 +33,9 @@ function App() {
           <GameGaners onSelectGeners={(geners) => setSelectedGeners(geners)} pickedGeners={selectedGeners} /></GridItem>
         </Show>
 
-        <GridItem area={'main'} ><GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} /></GridItem>
+        <GridItem area={'main'} ><GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} 
+              selectedPlatform={seletctedPlatform ? seletctedPlatform : null
+        } /></GridItem>
          </Grid>
        </>
      

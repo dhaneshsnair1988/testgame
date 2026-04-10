@@ -1,17 +1,17 @@
 
 import { Grid, GridItem, Image, SimpleGrid } from '@chakra-ui/react'
-import { Game  } from '../hook/useGame'
+import { Game, Platform  } from '../hook/useGame'
 import GameCard from './GameCard'
 import LoadingSpinner from './LoadingSpinner'
 import useData from '../hook/useData'
 import { Geners } from '../hook/useGeners'
 interface GameGridProps {
     selectedGeners: Geners | null;
+    selectedPlatform?: Platform | null;
 }
-const GameGrid = ({ selectedGeners }: GameGridProps) => {
-    console.log('🎮 GameGrid selectedGeners:', selectedGeners)
-    
-    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, } });
+const GameGrid = ({ selectedGeners, selectedPlatform }: GameGridProps) => {
+     
+    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, platforms: selectedPlatform?.id } });
        
     const skeletons =[1,2,3,4,5,6,7,8,9,10];
   return (

@@ -11,7 +11,7 @@ interface Game {
     name: string;
     background_image: string;
     metacritic: number;
-    platforms: { platform: { id: string; name: string; image_background: string; slug: string } }[];
+    platforms: {   id: string; name: string; image_background: string; slug: string  }[];
 }
 const GameCard = (game: Game) => {
   return (
