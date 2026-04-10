@@ -1,14 +1,15 @@
- import useGeners from "../hook/useGeners"
+ import useData from "../hook/useData";  
+ import { Geners } from "../hook/useGeners";   
 const GameGaners = () => {
-const { geners, error, isLoading } = useGeners();
+const { data , error, isLoading } = useData<Geners>('/genres');
 
   return (
     <>
     <ul>
         {isLoading && <p>Loading...</p>}
         {error && <p>Error: {error.message}</p>}
-        {geners.map((gener) => (
-            <li key={gener.id}  >{gener.name}</li>
+        {data.map((dat) => (
+            <li key={dat.id}  >{dat.name}</li>
         ))}
         </ul>
     </>
