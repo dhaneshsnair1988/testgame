@@ -23,6 +23,7 @@ export interface Game {
     rating: number
     metacritic: number
     platforms: Platform[]
+    
 } 
 // const useGame = () => { useData<Game>('/game') }
 // export default useGame;

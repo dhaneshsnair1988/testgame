@@ -8,10 +8,12 @@ import { Geners } from '../hook/useGeners'
 interface GameGridProps {
     selectedGeners: Geners | null;
     selectedPlatform?: Platform | null;
+    sortOrder?: string | null;
+
 }
-const GameGrid = ({ selectedGeners, selectedPlatform }: GameGridProps) => {
+const GameGrid = ({ selectedGeners, selectedPlatform, sortOrder }: GameGridProps) => {
      
-    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, platforms: selectedPlatform?.id } });
+    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, platforms: selectedPlatform?.id, ordering: sortOrder } });
        
     const skeletons =[1,2,3,4,5,6,7,8,9,10];
   return (
