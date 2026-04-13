@@ -25,6 +25,10 @@ const platformIconMap: { [key: string]: IconType } = {
 }
 
 const PlatformIcons = ({ platforms }: PlatformIconsProps) => {
+   
+    if (!platforms || platforms.length === 0) {
+        return null; // Return null if there are no platforms to display
+    }
   return (
     <HStack spacing={2} marginTop={1} flexWrap="wrap"  >
         {platforms.map((platform) => (

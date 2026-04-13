@@ -9,16 +9,16 @@ interface GameGridProps {
     selectedGeners: Geners | null;
     selectedPlatform?: Platform | null;
     sortOrder?: string | null;
-
+    searchQuery?: string | null;
 }
-const GameGrid = ({ selectedGeners, selectedPlatform, sortOrder }: GameGridProps) => {
+const GameGrid = ({ selectedGeners, selectedPlatform, sortOrder, searchQuery }: GameGridProps) => {
      
-    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, platforms: selectedPlatform?.id, ordering: sortOrder } });
+    const { data, error, isLoading } = useData<Game>('/games', { params: { genres: selectedGeners?.id, platforms: selectedPlatform?.id, ordering: sortOrder,search: searchQuery } });
        
     const skeletons =[1,2,3,4,5,6,7,8,9,10];
   return (
     <>
-        {error && <p>Error fetching games: {error.message}</p>}
+         {error && <p>Error fetching games: {error.message}</p>}
        {!error && 
             <SimpleGrid columns={{ base: 1, sm: 2, md: 2, lg: 3 ,xl:5}} spacing={5}  padding={10}>
               {isLoading && skeletons.map((skeleton) =>

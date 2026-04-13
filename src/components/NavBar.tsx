@@ -3,14 +3,17 @@ import React from 'react'
 import logo from '../assets/logo.webp'
 import SwitchColourMode from '../SwitchColourMode'
 import { px } from 'framer-motion'
-
-const NavBar = () => {
+import SearchBox from './SearchBox'
+interface NavBarProps {
+    handleGameD: (value: string) => void;
+}
+const NavBar = ({ handleGameD }: NavBarProps) => {
   return (
     <>
-    <HStack justifyContent={'space-between'} padding={10}>
+    <HStack  width={"100%"} padding={10}>
         <Image src={logo} boxSize='50px' />
-        <Text> Game DEV</Text>
-           <SwitchColourMode />
+       <SearchBox handleSearch={(value) => handleGameD(value)} />
+        <SwitchColourMode />
       </HStack>
     </>
   )

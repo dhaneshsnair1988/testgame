@@ -8,11 +8,13 @@ import { Geners } from './hook/useGeners';
 import PlatformList from './components/PlatformList';
 import { Platform } from './hook/useGame';
 import SortSelector from './components/SortSelector';
+import SearchBox from './components/SearchBox';
 
 function App() {
    const [selectedGeners, setSelectedGeners] = useState<Geners | null>(null);
    const [seletctedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
    const [sortOrder, setSortOrder] = useState<string>('');
+   const [searchQuery, setSearchQuery] = useState<string>('');
 
    const handelChange = (value: string) => {
     setSortOrder(value);
@@ -29,13 +31,19 @@ function App() {
         lg:'200px 1fr'
        }}>
         <GridItem area={'nav'}    >
-          <NavBar />
-          <HStack><Spacer />
+          
+          <NavBar handleGameD={(value) => setSearchQuery(value)} />
+          
+          
+          <HStack>
+            <Spacer />
+            <SortSelector handelChange={handelChange} selectedSortOrder={sortOrder} />
+              
           <PlatformList onSelectPlatform={(platform) => setSelectedPlatform(platform)} 
           seletctedPlatform={seletctedPlatform}
           />
           
-          <SortSelector handelChange={handelChange} selectedSortOrder={sortOrder} />
+          
           </HStack>
 
         </GridItem>
@@ -46,7 +54,8 @@ function App() {
 
         <GridItem area={'main'} ><GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} 
               selectedPlatform={seletctedPlatform ? seletctedPlatform : null}
-               sortOrder={sortOrder ? sortOrder : null} /></GridItem>
+               sortOrder={sortOrder ? sortOrder : null} 
+               searchQuery={searchQuery ? searchQuery : null} /></GridItem>
          </Grid>
        </>
      
