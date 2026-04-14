@@ -6,7 +6,7 @@ interface GameHeadingProps {
 }
 const GameHeading = ({ selectedGeners, seletctedPlatform }: GameHeadingProps) => {
   return (
-    <Heading as='h1' size='lg' paddingLeft={10} marginY={5}>
+    <Heading fontSize={'20px'}  size='lg' paddingLeft={10} marginY={5}>
       {selectedGeners} {seletctedPlatform} Games
     </Heading>
   )
