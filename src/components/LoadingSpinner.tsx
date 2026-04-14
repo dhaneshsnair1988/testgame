@@ -13,6 +13,7 @@ const LoadingSpinner = ({ isLoading }: { isLoading: boolean }) => {
         <HStack justifyContent={'space-between'} marginTop={2}>
           <Skeleton height="20px" width="80px" borderRadius="4px" />
           <Skeleton height="20px" width="50px" borderRadius="4px" />
+          <Skeleton height="20px" width="30px" borderRadius="4px" />
         </HStack>
       </CardBody>
     </GameCardContainer>

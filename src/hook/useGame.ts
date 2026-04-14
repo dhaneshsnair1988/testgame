@@ -19,8 +19,10 @@ export interface Game {
     background_image: string
     released: string
     rating: number
+    rating_top: number
     metacritic: number
     platforms: Platform[]
+     
     
 } 
 // const useGame = () => { useData<Game>('/game') }
