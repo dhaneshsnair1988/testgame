@@ -6,13 +6,15 @@ interface GameArray {
     results: Game[]
 }
 
-export interface Platform {
- 
-        id:string
+export interface PlatformInfo {
+        id: string
         name: string
         image_background: string
         slug: string
-     
+}
+
+export interface Platform {
+        platform: PlatformInfo
 }
 
 export interface Game {

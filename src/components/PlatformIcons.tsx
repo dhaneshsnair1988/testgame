@@ -10,25 +10,29 @@ interface PlatformIconsProps {
 
 const platformIconMap: { [key: string]: IconType } = {
     'pc': FaWindows,
+    'windows': FaWindows,
     'android': FaAndroid,
     'ps-vita': FaPlaystation,
-    'playstation4': FaPlaystation,
+    'playstation': FaPlaystation,
+    'ps': FaPlaystation,
     'playstation3': FaPlaystation,
+    'playstation4': FaPlaystation,
     'playstation5': FaPlaystation,
+    'xbox': FaXbox,
     'xbox360': FaXbox,
     'xbox-one': FaXbox,
     'xbox-series-x': FaXbox,
+    'xbox-series-s': FaXbox,
+    'nintendo': FaXbox,
     'nintendo-switch': FaXbox,
     'linux': FaLinux,
+    'mac': FaApple,
     'macos': FaApple,
     'ios': FaApple,
+    'web': FaGamepad,
 }
 
 const PlatformIcons = ({ platforms }: PlatformIconsProps) => {
-   
-    if (!platforms || platforms.length === 0) {
-        return null; // Return null if there are no platforms to display
-    }
   return (
     <HStack spacing={2} marginTop={1} flexWrap="wrap"  >
         {platforms.map((platform) => (
