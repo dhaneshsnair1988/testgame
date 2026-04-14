@@ -1,18 +1,9 @@
 import { Card, CardBody, CardHeader, Heading, HStack, Image, Text } from '@chakra-ui/react'
- 
+import { Game } from '../hook/useGame';
 import PlatformIcons from './PlatformIcons';
 import GameRating from './GameRating';
 import { getMediaCrop } from '../services/useMediaCrop';
 import GameCardContainer from './GameCardContainer';
- 
-
-interface Game {
-    id: number;
-    name: string;
-    background_image: string;
-    metacritic: number;
-    platforms: {   id: string; name: string; image_background: string; slug: string  }[];
-}
 const GameCard = (game: Game) => {
   return (
     <GameCardContainer>

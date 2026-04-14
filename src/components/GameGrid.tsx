@@ -1,5 +1,5 @@
 
-import { Grid, GridItem, Image, SimpleGrid } from '@chakra-ui/react'
+import { Grid, GridItem, Heading, Image, SimpleGrid } from '@chakra-ui/react'
 import { Game, Platform  } from '../hook/useGame'
 import GameCard from './GameCard'
 import LoadingSpinner from './LoadingSpinner'
@@ -21,6 +21,7 @@ const GameGrid = ({ selectedGeners, selectedPlatform, sortOrder, searchQuery }: 
          {error && <p>Error fetching games: {error.message}</p>}
        {!error && 
             <SimpleGrid columns={{ base: 1, sm: 2, md: 2, lg: 3 ,xl:5}} spacing={5}  padding={10}>
+             
               {isLoading && skeletons.map((skeleton) =>
                  <LoadingSpinner key={skeleton} isLoading={isLoading} />)}   
                 {data.map((game) => (

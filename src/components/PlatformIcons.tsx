@@ -33,10 +33,14 @@ const platformIconMap: { [key: string]: IconType } = {
 }
 
 const PlatformIcons = ({ platforms }: PlatformIconsProps) => {
+  if (!platforms || platforms.length === 0) {
+    return null
+  }
+  
   return (
     <HStack spacing={2} marginTop={1} flexWrap="wrap"  >
-        {platforms.map((platform) => (
-<Icon  as={platformIconMap[platform.platform.slug] || FaGamepad} key={platform.platform.id}  boxSize={4} color={'gray.500'} />
+        {platforms.map((platform, index) => (
+<Icon  as={platformIconMap[platform.platform.slug] || FaGamepad} key={index}  boxSize={4} color={'gray.500'} />
           ))}
     </HStack>
   )

@@ -1,5 +1,5 @@
  
- import { Grid, GridItem, HStack, Image, Show, space, Spacer, TagLeftIcon } from '@chakra-ui/react'
+ import { Grid, GridItem, Heading, HStack, Image, Show, space, Spacer, TagLeftIcon } from '@chakra-ui/react'
 import NavBar from './components/NavBar' 
 import GameGrid from './components/GameGrid'
 import GameGaners from './components/GameGaners'
@@ -9,6 +9,7 @@ import PlatformList from './components/PlatformList';
 import { Platform } from './hook/useGame';
 import SortSelector from './components/SortSelector';
 import SearchBox from './components/SearchBox';
+import GameHeading from './components/GemeHeading';
 
 function App() {
    const [selectedGeners, setSelectedGeners] = useState<Geners | null>(null);
@@ -52,7 +53,9 @@ function App() {
           <GameGaners onSelectGeners={(geners) => setSelectedGeners(geners)} pickedGeners={selectedGeners} /></GridItem>
         </Show>
 
-        <GridItem area={'main'} ><GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} 
+        <GridItem area={'main'} >
+           <GameHeading     selectedGeners={selectedGeners? selectedGeners.name : ' ' }  seletctedPlatform={seletctedPlatform ? seletctedPlatform.name : ' '} />
+          <GameGrid  selectedGeners={selectedGeners ? selectedGeners : null} 
               selectedPlatform={seletctedPlatform ? seletctedPlatform : null}
                sortOrder={sortOrder ? sortOrder : null} 
                searchQuery={searchQuery ? searchQuery : null} /></GridItem>
