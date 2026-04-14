@@ -4,7 +4,7 @@ const SwitchColourMode = () => {
   const { colorMode, toggleColorMode } = useColorMode()
   return (
      <HStack>
-         <Switch colorScheme='teal' size='sm' onChange={toggleColorMode} isChecked={colorMode === 'dark'} />
+         <Switch colorScheme='gray' size='sm' onChange={toggleColorMode} isChecked={colorMode === 'dark'} />
       </HStack>
   )
 }

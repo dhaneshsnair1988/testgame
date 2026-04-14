@@ -20,7 +20,10 @@ const { data , error, isLoading } = useGeners();
             <ListItem key={dat.id} paddingBottom={'10px'} >
                 <HStack  >
              <Image  borderEndRadius={10} src={ getMediaCrop(dat.image_background)} alt={dat.name} boxSize={'50px'} borderRadius={'5px'} />
-             <Button flex={'inline'} color={dat.id===pickedGeners?.id ? 'red':'white'} size={'xs'} variant={'link'} onClick={() => {  onSelectGeners(dat)
+             <Button flex={'inline'} 
+             color={dat.id===pickedGeners?.id ? 'red.500' : 'black'}
+             _dark={{ color: dat.id===pickedGeners?.id ? 'red.400' : 'gray.400' }}
+             size={'xs'} variant={'link'} onClick={() => {  onSelectGeners(dat)
              }} > {dat.name} </Button>
              </HStack>
             </ListItem>
