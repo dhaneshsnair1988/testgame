@@ -40,7 +40,7 @@ const PlatformIcons = ({ platforms }: PlatformIconsProps) => {
   return (
     <HStack spacing={2} marginTop={1} flexWrap="wrap"  >
         {platforms.map((platform, index) => (
-<Icon  as={platformIconMap[platform.platform.slug] || FaGamepad} key={index}  boxSize={4} color={'gray.500'} />
+<Icon  as={(platformIconMap[(platform as any).platform?.slug] || FaGamepad) as any} key={index}  boxSize={4} color={'gray.500'} />
           ))}
     </HStack>
   )

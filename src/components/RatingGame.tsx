@@ -1,5 +1,5 @@
 import { HStack, Icon } from "@chakra-ui/react"
-import { IoHeart } from "react-icons/io5"
+import { FaHeart } from "react-icons/fa"
 
 interface RatingGameProps {
   rating: number
@@ -12,7 +12,7 @@ const RatingGame = ({ rating, maxRating = 5 }: RatingGameProps) => {
       {Array.from({ length: maxRating }).map((_, index) => (
         <Icon
           key={index}
-          as={IoHeart}
+          as={FaHeart as any}
           color={index < rating ? "red.500" : "gray.300"}
           boxSize={4}
         />
